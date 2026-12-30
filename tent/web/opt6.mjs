@@ -1,0 +1,10 @@
+import{NodeIO}from'@gltf-transform/core';import*as X from'@gltf-transform/extensions';import{weld,simplify,dedup,prune,resample,meshopt}from'@gltf-transform/functions';import{MeshoptSimplifier,MeshoptEncoder,MeshoptDecoder}from'meshoptimizer';import sharp from'sharp';import fs from'fs';
+await MeshoptSimplifier.ready;await MeshoptEncoder.ready;
+const io=new NodeIO().registerExtensions(X.ALL_EXTENSIONS).registerDependencies({'meshopt.encoder':MeshoptEncoder,'meshopt.decoder':MeshoptDecoder});
+const tris=d=>d.getRoot().listMeshes().reduce((s,m)=>s+m.listPrimitives().reduce((a,p)=>a+(p.getIndices()?p.getIndices().getCount():p.getAttribute('POSITION').getCount())/3,0),0);
+const S='/home/claude/tent/src/',O='a/asy/';
+for(const[f,o,ratio,err,bs,os]of[[S+'juggler.glb','juggler',.26,.004,2048,1024]]){
+ const d=await io.read(f);const a=tris(d);await d.transform(dedup({propertyTypes:['Accessor','Mesh','Texture']}),weld(),simplify({simplifier:MeshoptSimplifier,ratio,error:err}),resample(),prune({keepAttributes:o==='specimen'}));
+ for(const t of d.getRoot().listTextures()){const b=d.getRoot().listMaterials().some(m=>m.getBaseColorTexture()===t);const z=b?bs:os;t.setImage(await sharp(t.getImage()).resize(z,z).webp({quality:b?84:80}).toBuffer()).setMimeType('image/webp')}
+ d.createExtension(X.EXTTextureWebP).setRequired(true);await d.transform(meshopt({encoder:MeshoptEncoder,level:'medium'}));await io.write(O+o+'.glb',d);console.log(o,a|0,'->',tris(d)|0,(fs.statSync(O+o+'.glb').size/1024|0)+'KB',d.getRoot().listAnimations().map(x=>x.getName()).join(),d.getRoot().listMaterials().map(x=>x.getName()).join())}
+for(const n of['world','props']){const d=await io.read('y'+n+'_raw.glb');const a=tris(d);await d.transform(dedup({propertyTypes:['Accessor','Mesh','Texture']}),weld(),prune({keepAttributes:true}),meshopt({encoder:MeshoptEncoder,level:'medium',quantizeTexcoord:14}));await io.write(O+n+'.glb',d);console.log(n,a|0,tris(d)|0,(fs.statSync(O+n+'.glb').size/1024|0)+'KB',d.getRoot().listMeshes().map(m=>m.getName()+':'+m.listPrimitives().map(p=>p.getMaterial()?.getName()).join(' ')).join(' | '))}
