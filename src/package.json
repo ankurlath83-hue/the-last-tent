@@ -1,0 +1,1 @@
+{"name":"the-last-tent","private":true,"type":"module","scripts":{"build":"esbuild game.js --bundle --minify --format=esm --target=safari15 --outfile=../game.min.js"},"dependencies":{"three":"0.188.0"},"devDependencies":{"esbuild":"*"}}
