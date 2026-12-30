@@ -1,6 +1,9 @@
 # The Last Tent
 
-A first-person horror game in an alien circus. Find four fuses, start the generator, and get out through the gate.
+A first-person horror game with alien clowns, one chapter for each place.
+
+1. **Moonlight Park**: turn on four rides and catch the ghost train. The mannequins move only when you are not looking.
+2. **The Rotten Circus**: find four fuses, start the generator and get out through the gate.
 
 **Play:** https://ankurlath83-hue.github.io/the-last-tent/
 
