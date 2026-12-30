@@ -4,6 +4,7 @@ A first-person horror game with alien clowns, one chapter for each place.
 
 1. **Moonlight Park**: turn on four rides and catch the ghost train. The mannequins move only when you are not looking.
 2. **The Rotten Circus**: find four fuses, start the generator and get out through the gate.
+3. **The Laboratory**: find three samples and reach the lift. The Crawler is blind and hunts by sound.
 
 **Play:** https://ankurlath83-hue.github.io/the-last-tent/
 
@@ -23,6 +24,8 @@ It also runs on Android phones and on a computer.
 | Take, hide, start | The gold button | E |
 | Torch | LIGHT | F |
 | Hold your breath | HOLD BREATH | Space |
+| Creep (silent) | Push the stick gently | C |
+| Throw a bottle | THROW | Q |
 | Pause | II | P |
 
 ## Folders
