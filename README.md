@@ -1,6 +1,10 @@
-# The Last Tent
+# The 27th Circus
 
-A first-person horror game with alien clowns, one chapter for each place.
+A first-person horror game with alien clowns, one chapter for each place. (It was called The Last Tent before.)
+
+**Chapter 1, The Last Performance, part one:** a circus that vanished in 1999 is back. Get through the gate, turn on the power and walk into the big top. The Balloon Man hunts by sight. The Widow waits over your head and hates light.
+
+Older shows, still open:
 
 1. **Moonlight Park**: turn on four rides and catch the ghost train. The mannequins move only when you are not looking.
 2. **The Rotten Circus**: find four fuses, start the generator and get out through the gate.
@@ -24,7 +28,7 @@ It also runs on Android phones and on a computer.
 | Take, hide, start | The gold button | E |
 | Torch | LIGHT | F |
 | Hold your breath | HOLD BREATH | Space |
-| Creep (silent) | Push the stick gently | C |
+| Crouch or creep | DUCK, or push the stick gently | C |
 | Throw a bottle | THROW | Q |
 | Pause | II | P |
 
