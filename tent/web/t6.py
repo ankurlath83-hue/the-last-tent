@@ -1,0 +1,25 @@
+import asyncio
+from playwright.async_api import async_playwright
+async def main():
+    async with async_playwright() as p:
+        b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
+        c=await b.new_context(viewport=dict(width=480,height=222),device_scale_factor=1,has_touch=True,is_mobile=True);g=await c.new_page()
+        g.on('pageerror',lambda e:print('ERR',str(e)[:600]));g.on('response',lambda r:print('HTTP',r.status,r.url) if r.status>=400 else None);await g.goto('http://localhost:8123/?test');await g.wait_for_function("document.body.dataset.s=='title'",timeout=120000)
+        print('touch mode',await g.evaluate("document.body.className"));await g.evaluate("S.gfx=1")
+        await g.tap('#pg-title [data-a=diff]');print('diff',await g.evaluate("[S.diff,document.querySelector('#v-diff').textContent,localStorage.getItem('tent')]"))
+        await g.tap('#pg-title [data-a=diff]');await g.tap('#pg-title [data-a=diff]')
+        await g.tap('#pg-title [data-a=play]');await g.wait_for_timeout(800);print('mode',await g.evaluate("[G.mode,P.x,P.y]"))
+        s=await c.new_cdp_session(g);T=lambda t,pts:s.send('Input.dispatchTouchEvent',dict(type=t,touchPoints=[dict(x=x,y=y,id=i) for i,x,y in pts]))
+        y0=await g.evaluate("P.yaw")
+        await T('touchStart',[(0,90,150)]);await T('touchMove',[(0,90,110)]);await T('touchStart',[(0,90,110),(1,330,90)])
+        for k in range(8):await T('touchMove',[(0,90,105),(1,330+k*9,90)]);await g.wait_for_timeout(120)
+        await g.wait_for_timeout(700);print('two thumbs: moved to',await g.evaluate("[P.x.toFixed(2),P.y.toFixed(2),inp.my.toFixed(2),inp.run]"),'turned',await g.evaluate("P.yaw")-y0)
+        await T('touchMove',[(0,90,40),(1,402,90)]);await g.wait_for_timeout(500);print('pushed far: running',await g.evaluate("[inp.run,P.stam.toFixed(2)]"))
+        await T('touchEnd',[]);await g.wait_for_timeout(400);print('released',await g.evaluate("[inp.mx,inp.my,inp.run]"))
+        await g.tap('#lamp');await g.wait_for_timeout(400);print('torch',await g.evaluate("P.torch"))
+        await g.evaluate("(()=>{const h=I_().hides[0];P.x=h[0];P.y=h[1]-.95})()");await g.wait_for_timeout(500);print('button',await g.evaluate("document.querySelector('#use').textContent"));await g.tap('#use');await g.wait_for_timeout(500);print('hiding',await g.evaluate("!!P.hide"));await g.screenshot(path='h.png')
+        await T('touchStart',[(0,int(480-70),int(222-60))]);await g.wait_for_timeout(500);print('holding breath',await g.evaluate("[P.hold,P.breath.toFixed(2)]"));await T('touchEnd',[]);await g.tap('#use');await g.wait_for_timeout(400)
+        await g.tap('#pz');await g.wait_for_timeout(300);t=await g.evaluate("G.time");await g.wait_for_timeout(500);print('paused',await g.evaluate("G.mode"),t==await g.evaluate("G.time"));await g.tap('#pg-pause [data-a=resume]');await g.wait_for_timeout(300);print('back',await g.evaluate("[G.mode,typeof G.dist]"))
+        await g.set_viewport_size(dict(width=390,height=844));await g.wait_for_timeout(500);print('portrait hint',await g.evaluate("getComputedStyle(document.querySelector('#turn')).display"))
+        await b.close()
+asyncio.run(main())

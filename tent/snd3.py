@@ -1,0 +1,6 @@
+src=open('/home/claude/tent/snd.py').read();exec(src[:src.index("T=t(25)")])
+u=t(1.6);q=392*(1+.03*np.exp(-u*6));x=sum(np.sin(ph(q*k))*np.exp(-u*(3+k*1.3))/k for k in(1,2.01,3.03,4.08,5.1))+.4*f(nz(1.6),1500)*np.exp(-u*70)+.5*np.sin(ph(q*1.06))*np.exp(-u*3.4);save('twang',rev(x,1.6,.5),.8)
+u=t(2.2);v=np.minimum(1,u/.12)*np.exp(-np.maximum(0,u-1.1)*3);o=np.zeros(len(u))
+for k,(m0,d) in enumerate(((1,0),(1.189,.02),(1.414,.05),(.5,0))):q=m0*(430+190*np.clip(u*4,0,1)-90*u)*(1+.035*np.sin(u*(39+k*3)));o+=np.sign(np.sin(ph(q)))*.5+np.sin(ph(q*2.0)+2*np.sin(ph(q*.5)))
+s=np.tanh(1.3*(o+.9*f(nz(2.2),900,6000)));s=f(s,250,5200);save('pupscream',rev(s*v,2.2,.5),.95)
+u=t(1.1);save('drag',f(nz(1.1),90,1100)*np.sin(np.pi*u/1.1)**1.5*(1+.6*np.sin(u*46))+.4*f(nz(1.1),1800,5000)*np.sin(np.pi*u/1.1)**3*(np.sin(u*70)>.4),.5)

@@ -1,0 +1,8 @@
+src=open('/home/claude/tent/snd.py').read();exec(src[:src.index("T=t(25)")])
+u=t(2.0);q=900+700*np.sin(u*13)*np.exp(-u*1.4)+240*np.sin(u*41);s=np.tanh(2.2*(np.sin(ph(q)+5*np.sin(ph(q*.371)))+.8*f(nz(2),1500,8000)*(np.sin(2*np.pi*38*u)>0)))*np.minimum(1,np.maximum(0,(u-.40)/.03))*np.exp(-np.maximum(0,u-.7)*2.2);w=f(nz(2),200,1800)*np.exp(-((u-.25)/.13)**2)*.5;th=(u>.48)*np.sin(ph(70*np.exp(-np.maximum(0,u-.48)*9)+34))*np.exp(-np.maximum(0,u-.48)*7)*2.4;save('spider',rev(s+w+th,1.6,.4),.95)
+u=t(.9);x=np.zeros(len(u))
+for a,q0 in((0,1500),(.34,1250)):v=np.maximum(u-a,0);x+=(u>a)*np.sin(ph(q0+900*v*np.exp(-v*9)))*np.exp(-v*26)
+save('drip',rev(x,1.4,.7),.45)
+x=np.zeros(int(SR*.30))
+for a in(0,.055,.13,.19):n=int(SR*a);y=f(nz(.05),1200,7000)*env(int(SR*.05),.001,.008)+.7*np.sin(ph(np.full(int(SR*.05),180.)))*env(int(SR*.05),.001,.012);x[n:n+len(y)]+=y*rng.uniform(.6,1)
+save('skitter',x,.6)

@@ -1,0 +1,1 @@
+N=$(grep -c "ALL DONE" Renders/log.txt 2>/dev/null || echo 0); L=$(cat Renders/log.txt 2>/dev/null | wc -l); [ -n "$1" ] && echo "{\"id\": $(date +%s), \"jobs\": [$1]}" > jobs.json; for i in $(seq ${3:-16}); do sleep 10; [ $(grep -c "ALL DONE" Renders/log.txt 2>/dev/null) -gt $N ] && break; done; tail -n +$((L+1)) Renders/log.txt | cut -c1-${2:-600}

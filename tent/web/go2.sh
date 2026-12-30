@@ -1,0 +1,2 @@
+V='start();for(let i=0;i<4;i++)tickAll(.05);const cl=()=>{G.msgT=0;hudF();draw(.05)};window.cl=cl;'
+timeout 118 python3 pt.py "[[\"$V G.on=[1,1,1,1];G.fuses=2;G.time=10;const w=B().whl;w.show('Roll');G.ws=2;for(let i=0;i<40;i++){G.wa=-1.45;G.wd=1;P.x=3;P.y=-13.4;P.yaw=1.75;G.black=false;G.boT=9;const M=B().men;M[3].x=5.2;M[3].y=-9.2;M[4].x=.6;M[4].y=-10.9;tickAll(.05)}M=B().men;w.yaw=-1.0;cl();cl()\",\"hero\"],[\"start();P.x=-21;P.y=-3.4;P.yaw=.9;for(let i=0;i<4;i++)tickAll(.05);P.x=-24;P.y=-1;P.yaw=.2;cl();cl()\",\"b\"]]"; python3 pk/sheet.py hero b

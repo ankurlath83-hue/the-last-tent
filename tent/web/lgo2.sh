@@ -1,0 +1,2 @@
+V='start();for(let i=0;i<4;i++)tickAll(.05);const cl=()=>{G.msgT=0;hudF();draw(.05)};window.cl=cl;'
+timeout 118 python3 lt.py "[[\"$V G.placed=3;G.jar=[2,2,2];G.call=1;G.lift=12;G.time=9;for(let i=0;i<20;i++){P.x=-4;P.y=13;P.yaw=.75;tickAll(.05)}for(let i=0;i<40&&U.x!==1;i++){if(Math.sin(performance.now())>2)break}cl();cl()\",\"alarm\"],[\"start();tickAll(.05);P.x=-3.2;P.y=1.6;P.yaw=.95;for(let i=0;i<8;i++)tickAll(.05);cl()\",\"hall2\"]]"; python3 lb/sheet.py alarm hall2
