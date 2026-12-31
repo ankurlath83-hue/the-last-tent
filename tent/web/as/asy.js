@@ -1,7 +1,7 @@
 // ==================== THE 27TH CIRCUS, CHAPTER 2: THE ASYLUM ====================
 let jugC=null,mars=[],tI,tG,tO,yparts={},ytd,ybox,ysc,ynO=[],ybl=[],ybt=[],yAmb,yBalls=[],yRope=[],yCr,yCrH,yCrI=[],yMy=null;
 const UY={on:{value:0},ba:{value:1},lm2:{value:null}},PARTS=['drum','comb','dancer','key'],PN={drum:'THE DRUM',comb:'THE STEEL COMB',dancer:'THE DANCER',key:'THE WINDING KEY'},SEATP=[0,13.2];
-Object.assign(NOTES,{admit:['ADMISSION FORM','NEW GUEST','Name: yours. Illness: does not laugh at the right time. Treatment: to be put on a string until the smile stays on by itself.'],
+Object.assign(NOTES,{admit:['ADMISSION FORM','NEW GUEST','Name: Priya. Illness: does not laugh at the right time. Treatment: to be put on a string until the smile stays on by itself.'],
 record:['RECORDS, 1998','HER BLIND EYES','Her eyes were taken by the light of the first show. She does not need them. She has forty threads. When a thread shakes, she knows who, and where, and how frightened.'],
 maker:['WORKSHOP NOTE','THE MUSIC BOX','She made it for her daughter. Drum, comb, dancer, key. When it plays she forgets where she is, and sleeps. The patients hid the four pieces in the wards. That was the last thing they did by themselves.'],
 nurse:['NIGHT NURSE','HOW TO WALK HERE','High thread: duck. Low thread: step over it slowly. Moving thread: wait, and count. When she comes to feel the floor, stand still, and do not breathe on her hands.'],
@@ -93,7 +93,7 @@ function asyLook(dt){const f=G.black?.05:G.flick;UY.ba.value=lerp(1,f,G.black?1:
  // strings that hold the patients, and hers
  let k=N;for(const m of mars){for(let j=0;j<4;j++){const a=m.yaw+j*1.57+.6;if(m.fr)strand(tI,k++,0,-5,0,0,-5.1,0,.001);else strand(tI,k++,m.x+Math.cos(a)*.26,j<2?1.5:.95,-(m.y+Math.sin(a)*.26),m.x+Math.cos(a)*.1,3.2,-(m.y+Math.sin(a)*.1),.005);yC.setRGB(.5,.05,.04);tI.setColorAt(k-1,yC)}}
  tI.instanceMatrix.needsUpdate=tG.instanceMatrix.needsUpdate=true;tI.instanceColor.needsUpdate=tG.instanceColor.needsUpdate=true;
- I.win.forEach((w,i)=>{const r=yRope[i];if(!r.visible)return;const s=Math.max(0,G.shk['r'+i]||0),ax=w[0]*.78,ay=lerp(w[1],13,.2);pts(r,[w[0],.95,-w[1]],[ax,6.3,-ay],[pup.x+w[0]*.03,pup.z+3.0,-pup.y],s*.06*Math.sin(T0*60))});
+ I.win.forEach((w,i)=>{const r=yRope[i];if(!r.visible)return;const s=Math.max(0,G.shk['r'+i]||0),ax=w[0]*.9,ay=lerp(w[1],13,.1);pts(r,[w[0],.95,-w[1]],[ax,6.25,-ay],[pup.x+w[0]*.03,pup.z+3.0,-pup.y],s*.06*Math.sin(T0*60))});
  if(yMy.visible){const g=G.f2;pts(yMy,[P.x+Math.cos(P.yaw-.5)*.35,1.0,-(P.y+Math.sin(P.yaw-.5)*.35)],[g[0],1.25,-g[1]],[0,6.2,-13],.02*Math.sin(T0*3))}
  ytd.rotation.y=-sm(G.tdT||0)*1.7;ybox.children[0].rotation.y=0;yBalls.forEach((b,i)=>{const u=(T0*.42+i/6)%1,a=u*TAU,j=I.jug;const sx=Math.sin(j[2]*Math.PI/180),cx=Math.cos(j[2]*Math.PI/180),l=-Math.cos(a)*1.0,z=1.55+Math.sin(a)*(Math.sin(a)>0?1.05:.35);b.position.set(j[0]+cx*.45-sx*l,z+.2,-(j[1]+sx*.45+cx*l))});
  ybl.forEach((o,i)=>{o.position.y=.13+.03*Math.sin(T0*2+i)});for(const p of PARTS)yparts[p].rotation.y=T0*.5;
@@ -101,7 +101,7 @@ function asyLook(dt){const f=G.black?.05:G.flick;UY.ba.value=lerp(1,f,G.black?1:
  pup.o.visible=T_||G.over&&G.who===3||hyp(pup.x-P.x,pup.y-P.y)<17;
  yCr.visible=yCrH.visible=P.y>5&&!T_;if(yCr.visible){yCrI.forEach((c,i)=>{person(yCr,yCrH,i,c[0],c[1]+.1,-.42,1.57,Math.sin(T0*.3+i)*.1,1.72)});yCr.instanceMatrix.needsUpdate=yCrH.instanceMatrix.needsUpdate=true}
  for(const b of[pup,jugC,...mars])ambY(b);const o=UY.on.value;yAmb.value.setRGB(.17+(th?o*.3:0),.15+(th?o*.16:0),.14+(th?o*.1:0));worldMats.forEach(m=>m.lightMapIntensity=LMI)}
-function pts(l,a,b,c,w){const p=l.geometry.attributes.position,N=p.count;for(let i=0;i<N;i++){const u=i/(N-1),v=1-u,q=j=>v*v*a[j]+2*u*v*(b[j]*1.0)+u*u*c[j];p.setXYZ(i,q(0)+w*Math.sin(u*9),q(1),q(2)+w*Math.cos(u*7))}p.needsUpdate=true}
+function pts(l,a,b,c,w){const p=l.geometry.attributes.position,N=p.count;for(let i=0;i<N;i++){const u=i/(N-1),v=1-u,q=j=>u<.5?lerp(a[j],b[j],u*2):lerp(b[j],c[j],u*2-1);p.setXYZ(i,q(0)+w*Math.sin(u*9),q(1),q(2)+w*Math.cos(u*7))}p.needsUpdate=true}
 function ambY(b){const L=UY.ba.value;let r=.06,g=.065,l=.075;for(const[x,y,c,z,k_]of I.lamps){const d=hyp(b.x-x,b.y-y);if(d>10)continue;const k=.8*k_/(1+d*d*.3)*L,q=LAMP[c];r+=q[0]*k;g+=q[1]*k;l+=q[2]*k}if(inTh(b.x,b.y)){const o=UY.on.value;r+=o*.32;g+=o*.15;l+=o*.13}b.amb.value.setRGB(r,g,l)}
 async function asyLoad(){LMI=16;LAMP.teal=[.2,.85,.95];LAMP.ice=[.72,.9,1];const T=['conc','metal','plank','stripe','tile','wood'];all=3+7+2+T.length*3+SND.length;
  I=await grabFile('asy/level.json','json');I.lamps=I.lamps.filter(l=>LAMP[l[2]]);[walk,sight]=(await Promise.all([grabFile('asy/walk.bin'),grabFile('asy/sight.bin')])).map(b=>new Uint8Array(b));

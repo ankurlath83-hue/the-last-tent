@@ -6,7 +6,7 @@ eyedoor:['STAGE MANAGER, NIGHT 26','THE LOCK THAT LOOKS','We lost the key, so th
 brakes:['RIDE OPERATOR','WHEN IT STOPS, YOU STOP','Three brakes hold the wheel. Pull each one four times. Stay low when the arms come round. When the music dies it opens its eyes, and it sees anything that moves. Posts are good to stand behind.'],
 child:['DRAWN IN CRAYON','ME AND THE BENDY MAN','A child, a mirror, and somebody upside down. Under it: “He lives in the glass. If all the glass is covered he has no home.”'],
 watch:['YOUR BROTHER’S WATCH','8:27','You gave it to him when he turned twenty. It stopped at 8:27. It is still warm.'],
-phone:['YOUR BROTHER’S PHONE','ONE NEW MESSAGE','The message is from you. You have not sent it yet. It says: “Get up. We are going home.”'],
+phone:['YOUR BROTHER’S PHONE','ONE NEW MESSAGE','From: Priya. That is you. You have not sent it yet. It says: “Get up. We are going home.”'],
 shoe:['A CANVAS SHOE','LEFT FOOT','His. He drew a small star on the side of it at school. The lace is still tied.']});
 const THINGS=['watch','phone','shoe'];let SM=null;try{SM=JSON.parse(localStorage.getItem('c28')||'null')}catch(e){}
 const saveMir=()=>{SM={cp:G.cp,n:G.notes,cov:mirs.map(m=>m.cov?1:0),bat:P.bat,el:G.time|0,nb:G.batN,rd:G.rk==='dead'?1:0};try{localStorage.setItem('c28',JSON.stringify(SM))}catch(e){}},clearMir=()=>{SM=null;try{localStorage.removeItem('c28')}catch(e){}};
