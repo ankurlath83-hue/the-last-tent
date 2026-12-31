@@ -4,6 +4,12 @@ A first-person horror game with alien clowns, one chapter for each place. (It wa
 
 **Chapter 1, The Last Performance, part one:** a circus that vanished in 1999 is back. Get through the gate, turn on the power and walk into the big top. The Balloon Man hunts by sight. The Widow waits over your head and hates light.
 
+**Chapter 1, part two, The Hall of Mirrors:** something lives in the glass and moves when nobody is watching. Then the carousel starts. Three endings.
+
+**Chapter 2, The Asylum:** find the pieces of a music box, cut the threads and face the Puppet Master in her theatre. Three endings.
+
+Something in every chapter knows your name. Best with headphones. For fewer jump scares, use Settings, **Jump scares: Fewer**.
+
 Older shows, still open:
 
 1. **Moonlight Park**: turn on four rides and catch the ghost train. The mannequins move only when you are not looking.
@@ -35,7 +41,8 @@ It also runs on Android phones and on a computer.
 ## Folders
 - `index.html`, `game.min.js`, `a/`: the game as it is played
 - `src/game.js`: the readable code. To rebuild: `cd src`, `npm install`, `npm run build`
+- `update.py`: run `python3 update.py` here after changing any file. It gives each file a fingerprint, so phones download only what changed
 
-After changing any file, change the version text at the top of `sw.js` so phones fetch the new copy.
+The working files (Blender scripts, sound scripts, models) are on the `source` branch.
 
 Built with three.js. The lettering is the Rye font (SIL Open Font License).
