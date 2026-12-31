@@ -302,3 +302,4 @@ h=open('index.html').read()
 for a,b in(('<div class="ov" id="vig"></div>','<div class="ov" id="vig"></div><div class="ov" id="dread"></div>'),('/* pages */','#dread{opacity:0;background:radial-gradient(ellipse at 50% 50%,transparent 30%,rgba(20,0,0,.55) 72%,rgba(8,0,0,.92) 108%)}\n/* pages */'),('<div class="row"><span>FLASHES</span>','<div class="row"><span>JUMP SCARES</span><button class="mi" data-a="sc" id="v-sc"></button></div><div class="row"><span>FLASHES</span>')):
     assert a in h,a;h=h.replace(a,b,1)
 open('index.html','w').write(h)
+exec(open('pk/polish.py').read())
